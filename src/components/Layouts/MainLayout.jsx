@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import { Link, NavLink } from "react-router-dom";
 
 const navigationItems = [
@@ -135,9 +136,18 @@ function MainLayout({ children }) {
               Overview
             </h1>
           </div>
-          <span className="hidden text-sm font-medium text-secondary sm:inline">
-            Admin User
-          </span>
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="Notifikasi"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-gray-01 transition-colors hover:bg-gray-06 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              type="button"
+            >
+              <NotificationsNoneIcon aria-hidden="true" fontSize="small" />
+            </button>
+            <span className="hidden text-sm font-medium text-secondary sm:inline">
+              Admin User
+            </span>
+          </div>
         </header>
         <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
       </div>
