@@ -1,5 +1,6 @@
 import "./App.css";
 import { createBrowserRouter, Link, RouterProvider } from "react-router-dom";
+import PageDashboard from "./Latihan/pages/PageDashboard.jsx";
 import RouteErrorPage from "./pages/error.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import SignInPage from "./pages/signIn.jsx";
@@ -23,6 +24,12 @@ function HomePage() {
           >
             Register
           </Link>
+          <Link
+            className="rounded-md border border-gray-05 px-8 py-3 text-sm font-medium text-secondary"
+            to="/dashboard"
+          >
+            Dashboard latihan
+          </Link>
         </div>
       </div>
     </main>
@@ -37,6 +44,10 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <HomePage />,
+      },
+      {
+        path: "dashboard",
+        element: <PageDashboard />,
       },
       {
         path: "login",
