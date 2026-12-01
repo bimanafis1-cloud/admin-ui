@@ -1,5 +1,5 @@
 import AtomCard from "../atoms/AtomCard.jsx";
-import TemplateMain from "../templates/TemplateMain.jsx";
+import MainLayout from "../../components/Layouts/MainLayout.jsx";
 
 const dashboardCards = [
   {
@@ -18,7 +18,7 @@ const dashboardCards = [
 
 function PageDashboard() {
   return (
-    <TemplateMain>
+    <MainLayout>
       <section aria-labelledby="dashboard-heading">
         <header className="mb-6">
           <p className="mb-1 text-sm font-medium text-secondary">Ringkasan</p>
@@ -46,7 +46,7 @@ function PageDashboard() {
           ))}
         </div>
       </section>
-    </TemplateMain>
+    </MainLayout>
   );
 }
 
