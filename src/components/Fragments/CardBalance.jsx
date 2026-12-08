@@ -18,7 +18,7 @@ function CardBalance() {
   const activeBalance = balances[activeStep];
 
   return (
-    <AtomCard as="article" className="overflow-hidden border-0 bg-primary !p-4 text-white lg:col-span-4">
+    <AtomCard as="article" className="!bg-primary overflow-hidden border-0 !p-4 text-white lg:col-span-4">
       <div aria-atomic="true" aria-live="polite" className="min-h-24" key={activeBalance.label}>
         <p className="text-sm text-white/75">{activeBalance.label}</p>
         <p className="mt-3 text-3xl font-semibold">{activeBalance.amount}</p>
