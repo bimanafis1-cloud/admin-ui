@@ -6,7 +6,7 @@ const formatCurrency = (amount) =>
 
 function CardExpenseBreakdown({ data }) {
   return (
-    <AtomCard as="article" className="lg:col-span-4">
+    <AtomCard as="article">
       <h2 className="text-base font-semibold text-defaultBlack">Rincian pengeluaran</h2>
       <p className="mt-1 text-xs text-secondary">Bulan Juni 2026</p>
       <ul className="mt-5 space-y-4">

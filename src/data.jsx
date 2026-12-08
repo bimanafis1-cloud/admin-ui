@@ -12,7 +12,6 @@ export const transactions = [
 export const bills = [
   { id: 1, name: "Tagihan listrik", dueDate: "05 Jul 2026", amount: 675000 },
   { id: 2, name: "Internet rumah", dueDate: "08 Jul 2026", amount: 350000 },
-  { id: 3, name: "Asuransi kesehatan", dueDate: "12 Jul 2026", amount: 425000 },
 ];
 
 export const expensesBreakdowns = [

@@ -11,7 +11,7 @@ function CardRecentTransaction({ data }) {
   const filteredData = active === "All" ? data : data.filter(({ type }) => type === active);
 
   return (
-    <AtomCard as="article" className="lg:col-span-7">
+    <AtomCard as="article">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-defaultBlack">Transaksi terbaru</h2>
         <div aria-label="Filter transaksi" className="flex gap-4" role="tablist">

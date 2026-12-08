@@ -14,22 +14,26 @@ function PageDashboard() {
         <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="mb-1 text-sm font-medium text-secondary">Ringkasan keuangan</p>
-          <h1
-            className="text-2xl font-bold text-defaultBlack sm:text-3xl"
-            id="dashboard-heading"
-          >
-            Dashboard
-          </h1>
+            <h1
+              className="text-2xl font-bold text-defaultBlack sm:text-3xl"
+              id="dashboard-heading"
+            >
+              Dashboard
+            </h1>
           </div>
           <p className="text-sm text-secondary">Juni 2026</p>
         </header>
-        <div className="grid gap-5 lg:grid-cols-12">
+        <div className="grid items-start gap-5 lg:grid-cols-12">
           <CardBalance />
           <CardGoal />
           <CardUpcomingBill data={bills} />
-          <CardRecentTransaction data={transactions} />
-          <CardStatistic />
-          <CardExpenseBreakdown data={expensesBreakdowns} />
+          <div className="lg:col-span-4">
+            <CardRecentTransaction data={transactions} />
+          </div>
+          <div className="space-y-5 lg:col-span-8">
+            <CardStatistic />
+            <CardExpenseBreakdown data={expensesBreakdowns} />
+          </div>
         </div>
       </section>
     </MainLayout>
