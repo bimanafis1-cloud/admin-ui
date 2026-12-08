@@ -1,93 +1,35 @@
-import { useState } from "react";
-import AtomCard from "../atoms/AtomCard.jsx";
-import BarsDataset from "../atoms/BarsDataset.jsx";
-import DotsMobileStepper from "../atoms/DotsMobileStepper.jsx";
 import MainLayout from "../../components/Layouts/MainLayout.jsx";
-
-const data = [
-  { id: 1, desc: "Universitas" },
-  { id: 2, desc: "Dian" },
-  { id: 3, desc: "Nuswantoro" },
-];
-
-const daftar = [
-  "Teknik Informatika",
-  "Sistem Informasi",
-  "Desain Komunikasi Visual",
-  "Ilmu Komunikasi",
-];
+import CardBalance from "../../components/Fragments/CardBalance.jsx";
+import CardGoal from "../../components/Fragments/CardGoal.jsx";
+import CardUpcomingBill from "../../components/Fragments/CardUpcomingBill.jsx";
+import CardRecentTransaction from "../../components/Fragments/CardRecentTransaction.jsx";
+import CardStatistic from "../../components/Fragments/CardStatistic.jsx";
+import CardExpenseBreakdown from "../../components/Fragments/CardExpenseBreakdown.jsx";
+import { expensesBreakdowns, transactions, bills } from "../../data.jsx";
 
 function PageDashboard() {
-  const [selectedData, setSelectedData] = useState(null);
-
   return (
     <MainLayout>
       <section aria-labelledby="dashboard-heading">
-        <header className="mb-6">
-          <p className="mb-1 text-sm font-medium text-secondary">Ringkasan</p>
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="mb-1 text-sm font-medium text-secondary">Ringkasan keuangan</p>
           <h1
             className="text-2xl font-bold text-defaultBlack sm:text-3xl"
             id="dashboard-heading"
           >
             Dashboard
           </h1>
+          </div>
+          <p className="text-sm text-secondary">Juni 2026</p>
         </header>
-        <div className="grid gap-6 sm:grid-cols-12">
-          <AtomCard
-            as="article"
-            className="sm:col-span-4 sm:row-span-2"
-          >
-            <h2 className="mb-4 text-base font-semibold text-defaultBlack">
-              Pilih Data
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {data.map((item) => (
-                <button
-                  className={`rounded-full px-4 py-2 text-sm font-medium text-white transition-colors ${
-                    selectedData?.id === item.id
-                      ? "bg-primary"
-                      : "bg-defaultBlack hover:bg-gray-01"
-                  }`}
-                  key={item.id}
-                  onClick={() => setSelectedData(item)}
-                  type="button"
-                >
-                  Tombol {item.id}
-                </button>
-              ))}
-            </div>
-            <div
-              aria-live="polite"
-              className="mt-4 rounded-md bg-gray-06 p-4 text-sm text-defaultBlack"
-            >
-              {selectedData ? selectedData.desc : "Silakan klik tombol"}
-            </div>
-          </AtomCard>
-
-          <AtomCard as="article" className="sm:col-span-4">
-            <h2 className="mb-3 text-base font-semibold text-defaultBlack">
-              Program Studi
-            </h2>
-            <DotsMobileStepper data={daftar} />
-          </AtomCard>
-
-          <AtomCard as="article" className="sm:col-span-4">
-            <h2 className="mb-2 text-base font-semibold text-defaultBlack">
-              Dashboard 3
-            </h2>
-            <p className="text-sm leading-relaxed text-secondary">
-              Lihat informasi penting di sini.
-            </p>
-          </AtomCard>
-
-          <AtomCard as="article" className="sm:col-span-8">
-            <h2 className="mb-3 text-base font-semibold text-defaultBlack">
-              Curah Hujan
-            </h2>
-            <div className="w-full overflow-hidden">
-              <BarsDataset />
-            </div>
-          </AtomCard>
+        <div className="grid gap-5 lg:grid-cols-12">
+          <CardBalance />
+          <CardGoal />
+          <CardUpcomingBill data={bills} />
+          <CardRecentTransaction data={transactions} />
+          <CardStatistic />
+          <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </section>
     </MainLayout>
