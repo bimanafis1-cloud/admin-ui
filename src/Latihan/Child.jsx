@@ -1,20 +1,15 @@
-import PropTypes from "prop-types";
 import GrandChild from "./GrandChild.jsx";
 
-function Child({ count }) {
+function Child() {
   return (
     <section className="rounded-lg border border-gray-05 bg-white p-5 shadow-sm">
       <p className="text-sm font-semibold text-defaultBlack">Child</p>
       <p className="mt-1 text-sm text-secondary">
-        Child menerima <code>count</code> dari Parent, lalu meneruskannya.
+        Child tidak menerima atau meneruskan props untuk <code>count</code>.
       </p>
-      <GrandChild count={count} />
+      <GrandChild />
     </section>
   );
 }
-
-Child.propTypes = {
-  count: PropTypes.number.isRequired,
-};
 
 export default Child;

@@ -1,6 +1,8 @@
-import PropTypes from "prop-types";
+import { useCounterContext } from "../context/counterContext.jsx";
 
-function GreatGrandChild({ count }) {
+function GreatGrandChild() {
+  const { count } = useCounterContext();
+
   return (
     <section className="mt-4 rounded-md border border-primary/30 bg-white p-4">
       <p className="text-sm font-semibold text-defaultBlack">GreatGrandChild</p>
@@ -11,9 +13,5 @@ function GreatGrandChild({ count }) {
     </section>
   );
 }
-
-GreatGrandChild.propTypes = {
-  count: PropTypes.number.isRequired,
-};
 
 export default GreatGrandChild;

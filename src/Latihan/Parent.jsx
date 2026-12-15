@@ -1,9 +1,9 @@
-import { useState } from "react";
 import MainLayout from "../components/Layouts/MainLayout.jsx";
+import { useCounterContext } from "../context/counterContext.jsx";
 import Child from "./Child.jsx";
 
 function Parent() {
-  const [count, setCount] = useState(0);
+  const { count, setCount } = useCounterContext();
 
   return (
     <MainLayout>
@@ -16,11 +16,11 @@ function Parent() {
             className="text-2xl font-bold text-defaultBlack sm:text-3xl"
             id="prop-drilling-heading"
           >
-            Prop Drilling
+            React Context
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-secondary">
-            State count berada di Parent dan diteruskan ke komponen anak melalui
-            props.
+            State count disediakan secara global oleh context dan dapat dipakai
+            oleh komponen mana pun tanpa prop drilling.
           </p>
         </header>
 
@@ -54,7 +54,7 @@ function Parent() {
             </div>
           </section>
 
-          <Child count={count} />
+          <Child />
         </div>
       </section>
     </MainLayout>

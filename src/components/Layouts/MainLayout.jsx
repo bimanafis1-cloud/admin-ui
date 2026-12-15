@@ -46,7 +46,7 @@ const navigationItems = [
     ),
   },
   {
-    label: "Prop Drilling",
+    label: "React Context",
     to: "/latihan/prop-drilling",
     icon: (
       <svg
