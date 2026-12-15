@@ -4,6 +4,7 @@ import RouteErrorPage from "./pages/error.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import SignInPage from "./pages/signIn.jsx";
 import SignUpPage from "./pages/signUp.jsx";
+import Parent from "./Latihan/Parent.jsx";
 
 function HomePage() {
   return (
@@ -22,6 +23,12 @@ function HomePage() {
             to="/register"
           >
             Register
+          </Link>
+          <Link
+            className="rounded-md border border-gray-05 px-8 py-3 text-sm font-medium text-defaultBlack transition-colors hover:bg-gray-06"
+            to="/latihan/prop-drilling"
+          >
+            Prop Drilling
           </Link>
         </div>
       </div>
@@ -45,6 +52,10 @@ const router = createBrowserRouter([
       {
         path: "register",
         element: <SignUpPage />,
+      },
+      {
+        path: "latihan/prop-drilling",
+        element: <Parent />,
       },
       {
         path: "*",
