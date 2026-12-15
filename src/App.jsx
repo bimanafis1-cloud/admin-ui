@@ -5,6 +5,7 @@ import RouteErrorPage from "./pages/error.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import SignInPage from "./pages/signIn.jsx";
 import SignUpPage from "./pages/signUp.jsx";
+import Parent from "./Latihan/Parent.jsx";
 
 const router = createBrowserRouter([
   {
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
       {
         path: "dashboard",
         element: <PageDashboard />,
+      },
+      {
+        path: "latihan/prop-drilling",
+        element: <Parent />,
       },
       {
         path: "login",

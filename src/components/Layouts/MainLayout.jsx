@@ -45,6 +45,27 @@ const navigationItems = [
       </svg>
     ),
   },
+  {
+    label: "Prop Drilling",
+    to: "/latihan/prop-drilling",
+    icon: (
+      <svg
+        aria-hidden="true"
+        className="h-5 w-5 shrink-0"
+        fill="none"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M6 5v14m0-7h6m0 0V7m0 5v5m0-10h6m-6 10h6"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.7"
+        />
+      </svg>
+    ),
+  },
 ];
 
 function MainLayout({ children }) {
