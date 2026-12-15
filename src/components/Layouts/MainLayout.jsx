@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import { Link, NavLink } from "react-router-dom";
+import { useThemeContext } from "../../context/themeContext.jsx";
 
 const navigationItems = [
   {
@@ -69,8 +70,10 @@ const navigationItems = [
 ];
 
 function MainLayout({ children }) {
+  const { theme, setTheme, themes } = useThemeContext();
+
   return (
-    <div className="flex min-h-screen bg-special-mainBg">
+    <div className={`flex min-h-screen bg-special-mainBg ${theme.name}`}>
       <aside className="flex w-16 shrink-0 flex-col justify-between bg-black px-2 py-4 text-white sm:w-56 sm:px-4 sm:py-6">
         <div>
           <Link
@@ -90,7 +93,7 @@ function MainLayout({ children }) {
                 className={({ isActive }) =>
                   `flex min-h-11 items-center justify-center gap-3 rounded-md px-3 text-sm transition-colors sm:justify-start ${
                     isActive
-                      ? "bg-white/15 text-white"
+                      ? "bg-primary text-white"
                       : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`
                 }
@@ -106,6 +109,21 @@ function MainLayout({ children }) {
         </div>
 
         <div className="space-y-3">
+          <div className="border-t border-white/10 px-2 pt-3">
+            <p className="mb-2 hidden text-xs font-medium text-white/70 sm:block">Themes</p>
+            <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+              {themes.map((themeOption) => (
+                <button
+                  aria-label={`Gunakan tema ${themeOption.name}`}
+                  className={`${themeOption.bgcolor} h-6 w-6 rounded-md border-2 transition-transform hover:scale-110 ${theme.name === themeOption.name ? "border-white" : "border-white/30"}`}
+                  key={themeOption.name}
+                  onClick={() => setTheme(themeOption)}
+                  title={themeOption.name}
+                  type="button"
+                />
+              ))}
+            </div>
+          </div>
           <Link
             aria-label="Logout"
             className="flex min-h-11 items-center justify-center gap-3 rounded-md px-3 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:justify-start"
@@ -114,7 +132,7 @@ function MainLayout({ children }) {
           >
             <svg
               aria-hidden="true"
-              className="h-5 w-5 shrink-0"
+              className="h-5 w-5 shrink-0 text-primary"
               fill="none"
               viewBox="0 0 24 24"
               xmlns="http://www.w3.org/2000/svg"
@@ -160,7 +178,7 @@ function MainLayout({ children }) {
           <div className="flex items-center gap-3">
             <button
               aria-label="Notifikasi"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-gray-01 transition-colors hover:bg-gray-06 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-gray-06 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               type="button"
             >
               <NotificationsNoneIcon aria-hidden="true" fontSize="small" />

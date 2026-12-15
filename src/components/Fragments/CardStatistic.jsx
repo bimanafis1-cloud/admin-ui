@@ -1,5 +1,6 @@
 import { BarChart } from "@mui/x-charts/BarChart";
 import AtomCard from "../../Latihan/atoms/AtomCard.jsx";
+import { useThemeContext } from "../../context/themeContext.jsx";
 
 const monthlySpending = [
   { day: "17 Sun", thisWeek: 25000, lastWeek: 50000 },
@@ -12,6 +13,8 @@ const monthlySpending = [
 ];
 
 function CardStatistic() {
+  const { theme: themeMode } = useThemeContext();
+
   return (
     <AtomCard as="article">
       <div className="flex items-start justify-between gap-3">
@@ -23,7 +26,7 @@ function CardStatistic() {
       </div>
       <div aria-label="Grafik perbandingan pengeluaran mingguan" className="mt-4 w-full" role="img">
         <BarChart
-          colors={["#e8e8e8", "#299d91"]}
+          colors={["#e8e8e8", themeMode.color]}
           dataset={monthlySpending}
           height={180}
           margin={{ left: 8, right: 8, top: 16, bottom: 28 }}
