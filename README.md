@@ -18,7 +18,8 @@ npm run build
 
 ## Halaman
 
-- `/` dan `/dashboard`: dashboard dengan layout responsif, pilihan tema, ringkasan, dan transaksi contoh.
+- `/` dan `/dashboard`: overview dengan saldo, goals, tagihan, transaksi, statistik, dan rincian pengeluaran.
+- `/balances`, `/transactions`, `/bills`, `/expenses`, `/goals`, `/settings`: halaman untuk enam menu keuangan lainnya.
 - `/login` dan `/register`: halaman autentikasi.
 - `/latihan/prop-drilling`: demonstrasi state yang diteruskan melalui props.
 - `/posts` dan `/posts/:postId`: daftar post, pencarian, detail, serta form GET dan POST.

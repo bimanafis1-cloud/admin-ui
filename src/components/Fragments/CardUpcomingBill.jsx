@@ -9,7 +9,7 @@ function CardUpcomingBill({ data }) {
     <AtomCard as="article" className="lg:col-span-4">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold text-defaultBlack">Tagihan mendatang</h2>
-        <span className="text-xs font-medium text-secondary">Juli</span>
+        <span className="text-xs font-medium text-secondary">Jan 2027</span>
       </div>
       <ul className="divide-y divide-gray-05">
         {data.map((bill) => (

@@ -1,96 +1,54 @@
 import PropTypes from "prop-types";
+import { useState } from "react";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
-import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
-import { Link, NavLink } from "react-router-dom";
+import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
+import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
+import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
+import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
+import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
+import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
+import TrackChangesOutlinedIcon from "@mui/icons-material/TrackChangesOutlined";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useThemeContext } from "../../context/themeContext.jsx";
 
 const navigationItems = [
-  {
-    label: "Dashboard",
-    to: "/dashboard",
-    icon: (
-      <svg
-        aria-hidden="true"
-        className="h-5 w-5 shrink-0"
-        fill="none"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M3.75 4.5h6.5v6.5h-6.5V4.5Zm10 0h6.5v3.75h-6.5V4.5Zm0 7.25h6.5v7.75h-6.5v-7.75Zm-10 3h6.5v4.75h-6.5v-4.75Z"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.7"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: "Beranda",
-    to: "/",
-    icon: (
-      <svg
-        aria-hidden="true"
-        className="h-5 w-5 shrink-0"
-        fill="none"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="m3.75 10.25 8.25-6.5 8.25 6.5v9a1 1 0 0 1-1 1h-5.5v-6h-3.5v6h-5.5a1 1 0 0 1-1-1v-9Z"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.7"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: "React Context",
-    to: "/latihan/prop-drilling",
-    icon: (
-      <svg
-        aria-hidden="true"
-        className="h-5 w-5 shrink-0"
-        fill="none"
-        viewBox="0 0 24 24"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M6 5v14m0-7h6m0 0V7m0 5v5m0-10h6m-6 10h6"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.7"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: "Daftar Post",
-    to: "/posts",
-    icon: <ArticleOutlinedIcon aria-hidden="true" className="h-5 w-5 shrink-0" />,
-  },
+  { label: "Overview", to: "/", icon: <DashboardOutlinedIcon aria-hidden="true" /> },
+  { label: "Balances", to: "/balances", icon: <AccountBalanceWalletOutlinedIcon aria-hidden="true" /> },
+  { label: "Transaction", to: "/transactions", icon: <SwapHorizOutlinedIcon aria-hidden="true" /> },
+  { label: "Bills", to: "/bills", icon: <ReceiptLongOutlinedIcon aria-hidden="true" /> },
+  { label: "Expenses", to: "/expenses", icon: <PaymentsOutlinedIcon aria-hidden="true" /> },
+  { label: "Goals", to: "/goals", icon: <TrackChangesOutlinedIcon aria-hidden="true" /> },
+  { label: "Settings", to: "/settings", icon: <SettingsOutlinedIcon aria-hidden="true" /> },
 ];
 
 function MainLayout({ children }) {
   const { theme, setTheme, themes } = useThemeContext();
+  const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  function handleSearch(event) {
+    event.preventDefault();
+    const query = searchTerm.trim();
+    navigate(query ? `/transactions?q=${encodeURIComponent(query)}` : "/transactions");
+    setSearchTerm("");
+  }
 
   return (
     <div className={`flex min-h-screen bg-special-mainBg ${theme.name}`}>
-      <aside className="flex w-16 shrink-0 flex-col justify-between bg-black px-2 py-4 text-white sm:w-56 sm:px-4 sm:py-6">
+      <aside className="flex w-16 shrink-0 flex-col justify-between bg-black px-2 py-4 text-white sm:w-48 sm:px-3 sm:py-6">
         <div>
           <Link
-            aria-label="Admin UI, buka dashboard"
-            className="mb-8 flex h-10 items-center justify-center rounded-md text-lg font-bold tracking-wide sm:justify-start sm:px-3 sm:text-xl"
-            to="/dashboard"
+            aria-label="Finebank.io, buka overview"
+            className="mb-8 flex h-10 items-center justify-center rounded-md text-lg font-bold sm:justify-start sm:px-3 sm:text-xl"
+            to="/"
           >
-            <span aria-hidden="true" className="sm:hidden">
-              A
+            <span aria-hidden="true" className="font-bold text-primary sm:hidden">
+              F
             </span>
-            <span className="hidden sm:inline">ADMIN UI</span>
+            <span className="hidden whitespace-nowrap sm:inline">
+              <span className="text-white">FINE</span><span className="text-primary">bank.IO</span>
+            </span>
           </Link>
           <nav aria-label="Navigasi utama" className="space-y-2">
             {navigationItems.map(({ icon, label, to }) => (
@@ -154,20 +112,20 @@ function MainLayout({ children }) {
             <span className="hidden sm:inline">Logout</span>
           </Link>
           <div
-            aria-label="Pengguna: Admin User"
+            aria-label="Pengguna: John Doe"
             className="flex min-h-12 items-center justify-center gap-3 rounded-md border-t border-white/10 pt-3 sm:justify-start sm:px-2"
           >
             <span
               aria-hidden="true"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white"
-            >
-              AU
+              >
+                JD
             </span>
             <span className="hidden min-w-0 sm:block">
               <span className="block truncate text-sm font-medium text-white">
-                Admin User
+                John Doe
               </span>
-              <span className="block text-xs text-white/60">Administrator</span>
+              <span className="block text-xs text-white/60">Personal account</span>
             </span>
           </div>
         </div>
@@ -176,10 +134,14 @@ function MainLayout({ children }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-05 bg-white px-4 sm:h-20 sm:px-6">
           <div>
-            <p className="text-xs text-secondary">Halaman utama</p>
-            <h1 className="text-base font-semibold text-defaultBlack sm:text-lg">
-              Overview
-            </h1>
+            <p className="text-sm font-semibold text-defaultBlack">John Doe</p>
+            <p className="text-xs text-secondary">
+              {new Intl.DateTimeFormat("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              }).format(new Date())}
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <button
@@ -189,9 +151,26 @@ function MainLayout({ children }) {
             >
               <NotificationsNoneIcon aria-hidden="true" fontSize="small" />
             </button>
-            <span className="hidden text-sm font-medium text-secondary sm:inline">
-              Admin User
-            </span>
+            <form className="hidden md:flex" onSubmit={handleSearch} role="search">
+              <label className="sr-only" htmlFor="global-transaction-search">
+                Cari transaksi
+              </label>
+              <input
+                className="h-9 w-44 rounded-md border border-gray-05 bg-gray-06 px-3 text-sm outline-none focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20 lg:w-56"
+                id="global-transaction-search"
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Cari transaksi"
+                type="search"
+                value={searchTerm}
+              />
+              <button
+                aria-label="Cari"
+                className="ml-1 flex h-9 w-9 items-center justify-center rounded-md text-secondary hover:bg-gray-06"
+                type="submit"
+              >
+                <SearchOutlinedIcon aria-hidden="true" fontSize="small" />
+              </button>
+            </form>
           </div>
         </header>
         <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>

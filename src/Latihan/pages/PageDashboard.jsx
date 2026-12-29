@@ -18,7 +18,7 @@ function PageDashboard() {
               className="text-2xl font-bold text-defaultBlack sm:text-3xl"
               id="dashboard-heading"
             >
-              Dashboard
+              Overview
             </h1>
           </div>
           <p className="text-sm text-secondary">Desember 2026</p>

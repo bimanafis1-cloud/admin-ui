@@ -12,7 +12,15 @@ export const themes = [
 export const ThemeContext = createContext(null);
 
 export function ThemeContextProvider({ children }) {
-  const [theme, setTheme] = useState(themes[0]);
+  const [theme, setThemeState] = useState(() => {
+    const savedThemeName = localStorage.getItem("finebank-theme");
+    return themes.find(({ name }) => name === savedThemeName) || themes[0];
+  });
+
+  function setTheme(nextTheme) {
+    setThemeState(nextTheme);
+    localStorage.setItem("finebank-theme", nextTheme.name);
+  }
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme, themes }}>
