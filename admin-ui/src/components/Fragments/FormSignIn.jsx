@@ -1,11 +1,33 @@
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../Elements/Button.jsx";
 import CheckBox from "../Elements/CheckBox.jsx";
 import LabeledInput from "../Elements/LabeledInput.jsx";
 
 function FormSignIn() {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const username = formData.get("username").trim();
+    const password = formData.get("password");
+
+    const isDemoAccount =
+      username === "demo@finebank.test" && password === "DemoPass123!";
+
+    if (!isDemoAccount) {
+      setError("Username atau password salah.");
+      return;
+    }
+
+    navigate("/", { state: { feedback: "Login demo berhasil." } });
+  };
+
   return (
-    <form className="space-y-5" onSubmit={(event) => event.preventDefault()}>
+    <form className="space-y-5" onSubmit={handleSubmit}>
       <LabeledInput
         id="username"
         label="Username"
@@ -19,6 +41,12 @@ function FormSignIn() {
         placeholder="Masukkan password"
         autoComplete="current-password"
       />
+
+      {error && (
+        <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="flex items-center justify-between">
         <CheckBox id="remember" label="Remember me" />
