@@ -2,6 +2,8 @@ import PropTypes from "prop-types";
 import { useState } from "react";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
+import Alert from "@mui/material/Alert";
+import Snackbar from "@mui/material/Snackbar";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import AccountBalanceWalletOutlinedIcon from "@mui/icons-material/AccountBalanceWalletOutlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
@@ -9,7 +11,7 @@ import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import TrackChangesOutlinedIcon from "@mui/icons-material/TrackChangesOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useThemeContext } from "../../context/themeContext.jsx";
 
 const navigationItems = [
@@ -24,8 +26,10 @@ const navigationItems = [
 
 function MainLayout({ children }) {
   const { theme, setTheme, themes } = useThemeContext();
+  const location = useLocation();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
+  const [feedback, setFeedback] = useState(location.state?.feedback || "");
 
   function handleSearch(event) {
     event.preventDefault();
@@ -92,6 +96,12 @@ function MainLayout({ children }) {
             aria-label="Logout"
             className="flex min-h-11 items-center justify-center gap-3 rounded-md px-3 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:justify-start"
             title="Logout"
+            onClick={() => {
+              localStorage.removeItem("isLoggedIn");
+              localStorage.removeItem("currentUsername");
+              sessionStorage.removeItem("isLoggedIn");
+              sessionStorage.removeItem("currentUsername");
+            }}
             to="/login"
           >
             <svg
@@ -175,6 +185,16 @@ function MainLayout({ children }) {
         </header>
         <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
       </div>
+      <Snackbar
+        anchorOrigin={{ horizontal: "right", vertical: "top" }}
+        autoHideDuration={4000}
+        onClose={() => setFeedback("")}
+        open={Boolean(feedback)}
+      >
+        <Alert onClose={() => setFeedback("")} role="status" severity="success">
+          {feedback}
+        </Alert>
+      </Snackbar>
     </div>
   );
 }

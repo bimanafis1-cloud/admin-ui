@@ -16,6 +16,12 @@ npm run lint
 npm run build
 ```
 
+## Login demo dan E2E
+
+Login demo (tidak terhubung ke backend): `demo@finebank.test` / `DemoPass123!`.
+
+Jalankan server dengan `npm run dev`, lalu jalankan tes headless dengan `npm run cypress:run` atau buka runner dengan `npm run cypress:open`.
+
 ## Halaman
 
 - `/` dan `/dashboard`: overview dengan saldo, goals, tagihan, transaksi, statistik, dan rincian pengeluaran.

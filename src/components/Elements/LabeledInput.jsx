@@ -7,6 +7,8 @@ function LabeledInput({
   placeholder = "",
   autoComplete,
   required = true,
+  className = "",
+  ...inputProps
 }) {
   return (
     <div className="space-y-1.5">
@@ -20,7 +22,8 @@ function LabeledInput({
         placeholder={placeholder}
         autoComplete={autoComplete}
         required={required}
-        className="w-full rounded-md border border-gray-02 bg-white px-3 py-2.5 text-sm text-defaultBlack outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+        className={`w-full rounded-md border border-gray-02 bg-white px-3 py-2.5 text-sm text-defaultBlack outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 ${className}`}
+        {...inputProps}
       />
     </div>
   );
@@ -33,6 +36,7 @@ LabeledInput.propTypes = {
   placeholder: PropTypes.string,
   autoComplete: PropTypes.string,
   required: PropTypes.bool,
+  className: PropTypes.string,
 };
 
 export default LabeledInput;

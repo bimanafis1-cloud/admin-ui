@@ -7,6 +7,16 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 export default [
   { ignores: ['**/dist/**'] },
   {
+    files: ['cypress/**/*.cy.js'],
+    languageOptions: {
+      globals: {
+        ...globals.mocha,
+        ...globals.cypress,
+        cy: 'readonly',
+      },
+    },
+  },
+  {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2020,
