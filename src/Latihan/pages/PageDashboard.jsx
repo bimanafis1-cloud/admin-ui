@@ -21,9 +21,9 @@ function PageDashboard() {
               Dashboard
             </h1>
           </div>
-          <p className="text-sm text-secondary">Juni 2026</p>
+          <p className="text-sm text-secondary">Desember 2026</p>
         </header>
-        <div className="grid items-start gap-5 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
           <CardBalance />
           <CardGoal />
           <CardUpcomingBill data={bills} />

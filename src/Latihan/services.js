@@ -23,3 +23,17 @@ export async function getPostById(id, signal) {
 
   return { id: postId, title, body };
 }
+
+export async function createPost({ title, body }) {
+  const response = await fetch(POSTS_API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=UTF-8" },
+    body: JSON.stringify({ title, body, userId: 1 }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Gagal mengirim post (${response.status}).`);
+  }
+
+  return response.json();
+}

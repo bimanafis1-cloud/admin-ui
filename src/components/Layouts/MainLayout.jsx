@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import { Link, NavLink } from "react-router-dom";
 import { useThemeContext } from "../../context/themeContext.jsx";
 
@@ -66,6 +67,11 @@ const navigationItems = [
         />
       </svg>
     ),
+  },
+  {
+    label: "Daftar Post",
+    to: "/posts",
+    icon: <ArticleOutlinedIcon aria-hidden="true" className="h-5 w-5 shrink-0" />,
   },
 ];
 

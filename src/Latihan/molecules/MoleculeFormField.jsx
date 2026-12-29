@@ -5,8 +5,10 @@ import AtomLabel from "../atoms/AtomLabel.jsx";
 function MoleculeFormField({
   id,
   label,
+  name,
   onChange,
   placeholder,
+  required = false,
   type = "text",
   value,
 }) {
@@ -15,8 +17,10 @@ function MoleculeFormField({
       <AtomLabel htmlFor={id}>{label}</AtomLabel>
       <AtomInput
         id={id}
+        name={name}
         onChange={onChange}
         placeholder={placeholder}
+        required={required}
         type={type}
         value={value}
       />
@@ -27,8 +31,10 @@ function MoleculeFormField({
 MoleculeFormField.propTypes = {
   id: PropTypes.string.isRequired,
   label: PropTypes.string.isRequired,
+  name: PropTypes.string,
   onChange: PropTypes.func.isRequired,
   placeholder: PropTypes.string,
+  required: PropTypes.bool,
   type: PropTypes.string,
   value: PropTypes.string.isRequired,
 };

@@ -1,8 +1,6 @@
-# Post Cards | React JSX & JavaScript ES6
+# Admin UI | React
 
-Aplikasi ini mengambil post dari JSONPlaceholder dan menampilkannya dalam grid
-kartu responsif. Setiap kartu dapat diklik untuk mengubah warna latar secara
-independen; status kartu lain tidak ikut berubah.
+Aplikasi dashboard keuangan dengan halaman autentikasi, latihan React, dan contoh integrasi API.
 
 ## Menjalankan aplikasi
 
@@ -11,28 +9,27 @@ npm install
 npm run dev
 ```
 
-Pemeriksaan proyek:
+Pemeriksaan sebelum deployment:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## Materi yang diterapkan
+## Halaman
 
-- **Promise, Fetch API, dan async/await** mengambil post melalui `getPosts`.
-- **`useState`** menyimpan data post, status pemuatan, pesan error, dan status
-  klik secara terpisah pada setiap kartu.
-- **`useEffect`** mengambil data saat komponen ditampilkan dan membatalkan
-  permintaan saat komponen dilepas.
-- **Props, spread operator, dan `map`** mengirimkan data tiap post ke
-  `PostCard`.
-- **Event handling dan conditional rendering** mengubah warna kartu antara
-  `bg-white` dan `bg-blue-100`.
-- Kartu dapat diaktifkan dengan klik, Enter, atau Space.
+- `/` dan `/dashboard`: dashboard dengan layout responsif, pilihan tema, ringkasan, dan transaksi contoh.
+- `/login` dan `/register`: halaman autentikasi.
+- `/latihan/prop-drilling`: demonstrasi state yang diteruskan melalui props.
+- `/posts` dan `/posts/:postId`: daftar post, pencarian, detail, serta form GET dan POST.
 
-## Struktur utama
+## Materi React
 
-- `src/Exercise.jsx`: daftar post dan pemuatan data dengan Hooks.
-- `src/PostCard.jsx`: komponen kartu, props, dan interaksi toggle.
-- `src/Services.js`: fungsi Fetch API untuk mengambil post.
+- Atomic Design dan komponen reusable pada `src/Latihan/atoms`, `molecules`, `organisms`, dan `pages`.
+- React Router untuk navigasi client-side. `vercel.json` mengarahkan rute kembali ke aplikasi SPA.
+- Hooks untuk state, loading, error, pencarian, dan pengiriman form.
+- Context untuk tema dan latihan counter.
+- MUI Icons pada navigasi dashboard.
+- Fetch API untuk mengambil dan mengirim post ke JSONPlaceholder.
+
+> **Catatan:** JSONPlaceholder adalah API demo. POST mengembalikan respons sukses simulasi, tetapi data tidak tersimpan permanen.

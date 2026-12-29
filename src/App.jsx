@@ -6,6 +6,8 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 import SignInPage from "./pages/signIn.jsx";
 import SignUpPage from "./pages/signUp.jsx";
 import Parent from "./Latihan/Parent.jsx";
+import PostsPage from "./Latihan/pages/PostsPage.jsx";
+import PostDetailPage from "./Latihan/pages/PostDetailPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +25,14 @@ const router = createBrowserRouter([
       {
         path: "latihan/prop-drilling",
         element: <Parent />,
+      },
+      {
+        path: "posts",
+        element: <PostsPage />,
+      },
+      {
+        path: "posts/:postId",
+        element: <PostDetailPage />,
       },
       {
         path: "login",
