@@ -16,11 +16,16 @@ npm run lint
 npm run build
 ```
 
-## Login demo dan E2E
+## Firebase Authentication
 
-Login demo (tidak terhubung ke backend): `demo@finebank.test` / `DemoPass123!`.
+1. Buat project Firebase, aktifkan **Authentication > Email/Password**, lalu tambahkan web app.
+2. Salin `.env.example` menjadi `.env.local` dan isi konfigurasi web Firebase dari Project Settings.
+3. Tambahkan akun mahasiswa lewat **Authentication > Users** atau form register; isi Display name dengan nama lengkap.
+4. Tambahkan nilai `VITE_FIREBASE_*` yang sama di Vercel Project Settings, lalu deploy ulang.
 
-Jalankan server dengan `npm run dev`, lalu jalankan tes headless dengan `npm run cypress:run` atau buka runner dengan `npm run cypress:open`.
+Jangan memasukkan password atau service-account key ke source/commit. Password pengguna dikelola dan diverifikasi oleh Firebase Authentication. Tanpa konfigurasi Firebase, dashboard hanya dapat dipreview saat development; production akan meminta konfigurasi sebelum membuka halaman keuangan.
+
+Jalankan server dengan `npm run dev`, lalu tes headless dengan `npm run cypress:run` atau buka runner dengan `npm run cypress:open`. Untuk tes login valid opsional, set `CYPRESS_FIREBASE_TEST_EMAIL` dan `CYPRESS_FIREBASE_TEST_PASSWORD` ke akun uji non-pribadi di environment lokal.
 
 ## Halaman
 

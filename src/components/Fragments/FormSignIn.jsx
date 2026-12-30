@@ -9,6 +9,9 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Button from "../Elements/Button.jsx";
 import CheckBox from "../Elements/CheckBox.jsx";
 import LabeledInput from "../Elements/LabeledInput.jsx";
+import Notification from "../Elements/Notification.jsx";
+import CircularProgress from "@mui/material/CircularProgress";
+import { getAuthErrorMessage, useAuth } from "../../context/authContext.jsx";
 
 const signInSchema = Yup.object({
   email: Yup.string()
@@ -17,36 +20,66 @@ const signInSchema = Yup.object({
   password: Yup.string().required("Password wajib diisi."),
 });
 
-const demoAccount = {
-  email: "demo@finebank.test",
-  password: "DemoPass123!",
-};
-
 function FormSignIn() {
   const navigate = useNavigate();
+  const { isConfigured, login, resetPassword } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState({ open: false, message: "", severity: "info" });
+  const [isResetting, setIsResetting] = useState(false);
+
+  function showNotice(message, severity) {
+    setNotice({ open: true, message, severity });
+  }
+
+  function closeNotice() {
+    setNotice((current) => ({ ...current, open: false }));
+  }
+
   const formik = useFormik({
     initialValues: { email: "", password: "", remember: false },
     validationSchema: signInSchema,
-    onSubmit: async (values, helpers) => {
-      helpers.setStatus(undefined);
-      await new Promise((resolve) => setTimeout(resolve, 250));
-
-      if (values.email !== demoAccount.email || values.password !== demoAccount.password) {
-        helpers.setStatus({
-          severity: "error",
-          message: "Email atau password demo tidak cocok.",
-        });
+    onSubmit: async (values) => {
+      closeNotice();
+      if (!isConfigured) {
+        showNotice(
+          "Firebase belum dikonfigurasi. Tambahkan VITE_FIREBASE_* di environment aplikasi.",
+          "warning",
+        );
         return;
       }
 
-      const storage = values.remember ? localStorage : sessionStorage;
-      storage.setItem("isLoggedIn", "true");
-      storage.setItem("currentUsername", values.email);
-      navigate("/", { state: { feedback: "Selamat datang di Finebank.io." } });
+      try {
+        const user = await login(values.email.trim(), values.password, values.remember);
+        const displayName = user.displayName || user.email;
+        navigate("/", { state: { feedback: `Selamat datang, ${displayName}.` } });
+      } catch (error) {
+        showNotice(getAuthErrorMessage(error), "error");
+      }
     },
   });
+
+  async function handleResetPassword() {
+    closeNotice();
+    if (!isConfigured) {
+      showNotice("Firebase belum dikonfigurasi untuk reset password.", "warning");
+      return;
+    }
+    if (!formik.values.email || formik.errors.email) {
+      formik.setFieldTouched("email", true);
+      showNotice("Masukkan email yang valid untuk menerima tautan reset.", "info");
+      return;
+    }
+
+    setIsResetting(true);
+    try {
+      await resetPassword(formik.values.email.trim());
+      showNotice("Tautan reset password sudah dikirim ke email Anda.", "success");
+    } catch (error) {
+      showNotice(getAuthErrorMessage(error), "error");
+    } finally {
+      setIsResetting(false);
+    }
+  }
 
   function getFieldError(name) {
     return formik.errors[name] && (formik.touched[name] || formik.submitCount > 0)
@@ -62,6 +95,7 @@ function FormSignIn() {
         aria-invalid={Boolean(getFieldError("email"))}
         id="email"
         label="Email"
+        type="email"
         placeholder="hello@example.com"
         autoComplete="email"
       />
@@ -85,7 +119,7 @@ function FormSignIn() {
         />
         <IconButton
           aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
-          className="absolute right-1 top-7"
+          className="!absolute right-1 top-7 transition-colors focus-visible:!ring-2 focus-visible:!ring-primary"
           onClick={() => setShowPassword((visible) => !visible)}
           size="small"
           type="button"
@@ -99,13 +133,11 @@ function FormSignIn() {
         </p>
       )}
 
-      {formik.status?.message && (
-        <Alert severity={formik.status.severity} role="alert">
-          {formik.status.message}
+      {!isConfigured && (
+        <Alert role="status" severity="warning">
+          Login belum aktif. Admin perlu mengisi konfigurasi Firebase di environment aplikasi.
         </Alert>
       )}
-      {notice && <Alert role="status" severity="info">{notice}</Alert>}
-
       <div className="flex items-center justify-between">
         <CheckBox
           checked={formik.values.remember}
@@ -114,20 +146,22 @@ function FormSignIn() {
           onChange={formik.handleChange}
         />
         <button
-          className="text-sm font-medium text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          onClick={() => setNotice("Reset password belum tersedia karena layanan akun belum tersambung.")}
+          className="flex items-center gap-2 rounded-sm text-sm font-medium text-primary underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
+          disabled={isResetting}
+          onClick={handleResetPassword}
           type="button"
         >
+          {isResetting && <CircularProgress aria-hidden="true" color="inherit" size={14} />}
           Lupa password?
         </button>
       </div>
 
-      <Button disabled={formik.isSubmitting} type="submit">
+      <Button loading={formik.isSubmitting} type="submit">
         {formik.isSubmitting ? "Memeriksa..." : "Login"}
       </Button>
 
       <Button
-        onClick={() => setNotice("Google sign-in belum diaktifkan untuk akun demo.")}
+        onClick={() => showNotice("Google sign-in belum diaktifkan.", "info")}
         type="button"
         variant="secondary"
       >
@@ -136,10 +170,17 @@ function FormSignIn() {
 
       <p className="text-center text-sm text-secondary">
         Belum punya akun?{" "}
-        <Link className="font-medium text-primary hover:underline" to="/register">
+        <Link className="rounded-sm font-medium text-primary underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" to="/register">
           Create an account
         </Link>
       </p>
+
+      <Notification
+        message={notice.message}
+        onClose={closeNotice}
+        open={notice.open}
+        severity={notice.severity}
+      />
     </form>
   );
 }

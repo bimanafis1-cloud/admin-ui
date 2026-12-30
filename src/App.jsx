@@ -8,6 +8,7 @@ import SignUpPage from "./pages/signUp.jsx";
 import Parent from "./Latihan/Parent.jsx";
 import PostsPage from "./Latihan/pages/PostsPage.jsx";
 import PostDetailPage from "./Latihan/pages/PostDetailPage.jsx";
+import RequireAuth from "./components/Layouts/RequireAuth.jsx";
 import {
   BalancesPage,
   BillsPage,
@@ -24,18 +25,18 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <PageDashboard />,
+        element: <RequireAuth><PageDashboard /></RequireAuth>,
       },
       {
         path: "dashboard",
-        element: <PageDashboard />,
+        element: <RequireAuth><PageDashboard /></RequireAuth>,
       },
-      { path: "balances", element: <BalancesPage /> },
-      { path: "transactions", element: <TransactionsPage /> },
-      { path: "bills", element: <BillsPage /> },
-      { path: "expenses", element: <ExpensesPage /> },
-      { path: "goals", element: <GoalsPage /> },
-      { path: "settings", element: <SettingsPage /> },
+      { path: "balances", element: <RequireAuth><BalancesPage /></RequireAuth> },
+      { path: "transactions", element: <RequireAuth><TransactionsPage /></RequireAuth> },
+      { path: "bills", element: <RequireAuth><BillsPage /></RequireAuth> },
+      { path: "expenses", element: <RequireAuth><ExpensesPage /></RequireAuth> },
+      { path: "goals", element: <RequireAuth><GoalsPage /></RequireAuth> },
+      { path: "settings", element: <RequireAuth><SettingsPage /></RequireAuth> },
       {
         path: "latihan/prop-drilling",
         element: <Parent />,

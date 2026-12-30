@@ -13,6 +13,7 @@ export default [
         ...globals.mocha,
         ...globals.cypress,
         cy: 'readonly',
+        Cypress: 'readonly',
       },
     },
   },

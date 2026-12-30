@@ -12,6 +12,7 @@ import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import TrackChangesOutlinedIcon from "@mui/icons-material/TrackChangesOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/authContext.jsx";
 import { useThemeContext } from "../../context/themeContext.jsx";
 
 const navigationItems = [
@@ -25,11 +26,19 @@ const navigationItems = [
 ];
 
 function MainLayout({ children }) {
+  const { user, logout } = useAuth();
   const { theme, setTheme, themes } = useThemeContext();
   const location = useLocation();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [feedback, setFeedback] = useState(location.state?.feedback || "");
+  const profileName = user?.displayName || "Bima Nafis Lazuardi";
+  const profileInitials = profileName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
 
   function handleSearch(event) {
     event.preventDefault();
@@ -96,11 +105,10 @@ function MainLayout({ children }) {
             aria-label="Logout"
             className="flex min-h-11 items-center justify-center gap-3 rounded-md px-3 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:justify-start"
             title="Logout"
-            onClick={() => {
-              localStorage.removeItem("isLoggedIn");
-              localStorage.removeItem("currentUsername");
-              sessionStorage.removeItem("isLoggedIn");
-              sessionStorage.removeItem("currentUsername");
+            onClick={async (event) => {
+              event.preventDefault();
+              await logout();
+              navigate("/login", { replace: true });
             }}
             to="/login"
           >
@@ -122,20 +130,22 @@ function MainLayout({ children }) {
             <span className="hidden sm:inline">Logout</span>
           </Link>
           <div
-            aria-label="Pengguna: John Doe"
+            aria-label={`Pengguna: ${profileName}`}
             className="flex min-h-12 items-center justify-center gap-3 rounded-md border-t border-white/10 pt-3 sm:justify-start sm:px-2"
           >
             <span
               aria-hidden="true"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white"
               >
-                JD
+                {profileInitials}
             </span>
             <span className="hidden min-w-0 sm:block">
               <span className="block truncate text-sm font-medium text-white">
-                John Doe
+                {profileName}
               </span>
-              <span className="block text-xs text-white/60">Personal account</span>
+              <span className="block text-xs text-white/60">
+                {user?.email || "Personal account"}
+              </span>
             </span>
           </div>
         </div>
@@ -144,7 +154,7 @@ function MainLayout({ children }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-gray-05 bg-white px-4 sm:h-20 sm:px-6">
           <div>
-            <p className="text-sm font-semibold text-defaultBlack">John Doe</p>
+            <p className="text-sm font-semibold text-defaultBlack">{profileName}</p>
             <p className="text-xs text-secondary">
               {new Intl.DateTimeFormat("en-US", {
                 month: "short",

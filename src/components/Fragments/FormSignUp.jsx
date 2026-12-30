@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import Alert from "@mui/material/Alert";
 import Button from "../Elements/Button.jsx";
 import CheckBox from "../Elements/CheckBox.jsx";
 import LabeledInput from "../Elements/LabeledInput.jsx";
+import Notification from "../Elements/Notification.jsx";
+import { getAuthErrorMessage, useAuth } from "../../context/authContext.jsx";
 
 const signUpSchema = Yup.object({
   username: Yup.string()
@@ -15,7 +16,7 @@ const signUpSchema = Yup.object({
     .email("Masukkan alamat email yang valid.")
     .required("Email wajib diisi."),
   password: Yup.string()
-    .min(8, "Password minimal 8 karakter.")
+    .min(6, "Password minimal 6 karakter.")
     .required("Password wajib diisi."),
   confirmPassword: Yup.string()
     .oneOf([Yup.ref("password")], "Konfirmasi password belum cocok.")
@@ -24,7 +25,18 @@ const signUpSchema = Yup.object({
 });
 
 function FormSignUp() {
-  const [notice, setNotice] = useState("");
+  const navigate = useNavigate();
+  const { isConfigured, register } = useAuth();
+  const [notice, setNotice] = useState({ open: false, message: "", severity: "info" });
+
+  function showNotice(message, severity) {
+    setNotice({ open: true, message, severity });
+  }
+
+  function closeNotice() {
+    setNotice((current) => ({ ...current, open: false }));
+  }
+
   const formik = useFormik({
     initialValues: {
       username: "",
@@ -34,8 +46,21 @@ function FormSignUp() {
       acceptedTerms: false,
     },
     validationSchema: signUpSchema,
-    onSubmit: async () => {
-      setNotice("Form valid. Pembuatan akun belum aktif karena layanan autentikasi belum tersambung.");
+    onSubmit: async (values) => {
+      closeNotice();
+      if (!isConfigured) {
+        showNotice("Firebase belum dikonfigurasi. Pendaftaran belum dapat diproses.", "warning");
+        return;
+      }
+
+      try {
+        const user = await register(values.email, values.password, values.username);
+        navigate("/", {
+          state: { feedback: `Akun dibuat. Selamat datang, ${user.displayName || user.email}.` },
+        });
+      } catch (error) {
+        showNotice(getAuthErrorMessage(error), "error");
+      }
     },
   });
 
@@ -99,17 +124,23 @@ function FormSignUp() {
         />
         {getFieldError("acceptedTerms") && <p className="mt-1 text-xs text-red-600" id="acceptedTerms-error" role="alert">{getFieldError("acceptedTerms")}</p>}
       </div>
-      {notice && <Alert severity="info" role="status">{notice}</Alert>}
-      <Button disabled={formik.isSubmitting} type="submit">
+      <Button loading={formik.isSubmitting} type="submit">
         {formik.isSubmitting ? "Memproses..." : "Create Account"}
       </Button>
 
       <p className="text-center text-sm text-secondary">
         Sudah punya akun?{" "}
-        <Link className="font-medium text-primary hover:underline" to="/login">
+        <Link className="rounded-sm font-medium text-primary underline-offset-4 transition-all duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" to="/login">
           Sign In Here
         </Link>
       </p>
+
+      <Notification
+        message={notice.message}
+        onClose={closeNotice}
+        open={notice.open}
+        severity={notice.severity}
+      />
     </form>
   );
 }

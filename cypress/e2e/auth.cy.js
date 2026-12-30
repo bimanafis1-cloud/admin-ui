@@ -1,4 +1,8 @@
+/* global expect */
 describe("Finebank sign-in and navigation", () => {
+  const firebaseConfigured = Cypress.expose("firebaseConfigured");
+  const hasFirebaseTestUser = Cypress.expose("hasFirebaseTestUser");
+
   it("toggles password visibility and explains unavailable auth actions", () => {
     cy.visit("/login");
     cy.get("#password").should("have.attr", "type", "password");
@@ -8,7 +12,10 @@ describe("Finebank sign-in and navigation", () => {
     cy.get("#password").should("have.attr", "type", "password");
 
     cy.contains("button", "Lupa password?").click();
-    cy.get("[role='status']").should("contain.text", "belum tersedia");
+    cy.get("[role='status']").should(
+      "contain.text",
+      firebaseConfigured ? "Masukkan email" : "Firebase",
+    );
     cy.contains("button", "Lanjutkan dengan Google").click();
     cy.get("[role='status']").should("contain.text", "belum diaktifkan");
   });
@@ -30,30 +37,50 @@ describe("Finebank sign-in and navigation", () => {
 
   it("shows feedback for an invalid password", () => {
     cy.visit("/login");
-    cy.get("#email").type("demo@finebank.test");
-    cy.get("#password").type("wrong-password");
+    cy.get("#email").type("invalid@example.test");
+    cy.get("#password").type("WrongPassword123!", { log: false });
     cy.get("button[type='submit']").click();
 
-    cy.get("[role='alert']").should(
-      "contain.text",
-      "Email atau password demo tidak cocok.",
-    );
+    if (firebaseConfigured) {
+      cy.get("[role='alert']").should("contain.text", "Email atau password tidak cocok.");
+    } else {
+      cy.get("[role='alert']").should("contain.text", "Firebase belum dikonfigurasi.");
+    }
   });
 
-  it("signs in with the non-personal demo account", () => {
-    cy.visit("/login");
-    cy.get("#email").type("demo@finebank.test");
-    cy.get("#password").type("DemoPass123!");
-    cy.get("button[type='submit']").click();
+  if (firebaseConfigured && hasFirebaseTestUser) {
+    it("signs in with an externally configured Firebase test account", () => {
+      cy.env(["firebaseTestEmail", "firebaseTestPassword"]).then((credentials) => {
+        cy.visit("/login");
+        cy.get("#email").type(credentials.firebaseTestEmail, { log: false });
+        cy.get("#password").type(credentials.firebaseTestPassword, { log: false });
+        cy.get("button[type='submit']").click();
 
-    cy.location("pathname").should("eq", "/");
-    cy.get("nav[aria-label='Navigasi utama']").should("be.visible");
-    cy.get("header").should("contain.text", "John Doe");
-    cy.get("[role='status']").should("contain.text", "Selamat datang");
-  });
+        cy.location("pathname").should("eq", "/");
+        cy.get("nav[aria-label='Navigasi utama']").should("be.visible");
+        cy.get("[role='status']").should("contain.text", "Selamat datang");
+      });
+    });
+  }
 
   it("opens a finance section from the dashboard navigation", () => {
-    cy.visit("/");
+    if (firebaseConfigured && !hasFirebaseTestUser) {
+      cy.visit("/balances");
+      cy.location("pathname").should("eq", "/login");
+      return;
+    }
+
+    if (firebaseConfigured) {
+      cy.env(["firebaseTestEmail", "firebaseTestPassword"]).then((credentials) => {
+        cy.visit("/login");
+        cy.get("#email").type(credentials.firebaseTestEmail, { log: false });
+        cy.get("#password").type(credentials.firebaseTestPassword, { log: false });
+        cy.get("button[type='submit']").click();
+      });
+    } else {
+      cy.visit("/");
+    }
+
     cy.get("nav[aria-label='Navigasi utama']").contains("Balances").click();
 
     cy.location("pathname").should("eq", "/balances");
@@ -73,10 +100,29 @@ describe("Finebank sign-in and navigation", () => {
     cy.get("#acceptedTerms").check();
     cy.get("button[type='submit']").click();
 
-    cy.get("[role='status']").should(
-      "contain.text",
-      "Pembuatan akun belum aktif",
-    );
-    cy.window().its("localStorage.registeredAccount").should("be.undefined");
+    if (!firebaseConfigured) {
+      cy.get("[role='alert']").should("contain.text", "Firebase belum dikonfigurasi.");
+    }
+    cy.window()
+      .its("localStorage")
+      .invoke("getItem", "registeredAccount")
+      .should("be.null");
+  });
+
+  it("login sukses dengan akun mahasiswa", () => {
+    expect(firebaseConfigured, "VITE_FIREBASE_* sudah diisi di .env.local").to.equal(true);
+
+    cy.env(["studentEmail", "studentPassword"]).then(({ studentEmail, studentPassword }) => {
+      expect(Boolean(studentEmail && studentPassword), "cypress.env.json sudah diisi").to.equal(true);
+
+      cy.visit("/login");
+      cy.get("#email").type(studentEmail, { log: false });
+      cy.get("#password").type(studentPassword, { log: false });
+      cy.get("button[type='submit']").click();
+
+      cy.location("pathname", { timeout: 15000 }).should("eq", "/");
+      cy.get("nav[aria-label='Navigasi utama']").should("be.visible");
+      cy.get("[role='status']").should("contain.text", "Selamat datang");
+    });
   });
 });

@@ -22,7 +22,7 @@ function LabeledInput({
         placeholder={placeholder}
         autoComplete={autoComplete}
         required={required}
-        className={`w-full rounded-md border border-gray-02 bg-white px-3 py-2.5 text-sm text-defaultBlack outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 ${className}`}
+        className={`w-full rounded-md border border-gray-02 bg-white px-3 py-2.5 text-sm text-defaultBlack outline-none transition-all duration-200 ease-out placeholder:text-gray-02 hover:border-primary focus:border-primary focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-red-500 aria-[invalid=true]:focus:ring-red-500/20 motion-reduce:transition-none ${className}`}
         {...inputProps}
       />
     </div>
